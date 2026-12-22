@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fayyaz Abbas | GoHighLevel &amp; Automation Expert</title>
+<style>
+  :root{
+    --bg:#07080d;
+    --bg-soft:#0d0f1a;
+    --card:#11131f;
+    --card-br:rgba(255,255,255,0.08);
+    --text:#eef0f7;
+    --muted:#9aa0b4;
+    --accent:#7c5cff;
+    --accent2:#00e0c6;
+    --accent-grad: linear-gradient(135deg,#7c5cff 0%, #00e0c6 100%);
+    --gold:#ffb454;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    overflow-x:hidden;
+  }
+  @font-face{
+    font-family:'Inter';
+    src:local('Inter');
+  }
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--accent); color:#fff;}
+
+  /* Noise + bg glow */
+  .bg-fx{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(60vw 60vw at 85% -10%, rgba(124,92,255,0.25), transparent 60%),
+      radial-gradient(50vw 50vw at 0% 100%, rgba(0,224,198,0.15), transparent 60%);
+  }
+  .grain{
+    position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Nav */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 6vw;
+    backdrop-filter:blur(14px);
+    background:rgba(7,8,13,0.55);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+    transition:padding .3s ease;
+  }
+  .logo{
+    font-weight:800; font-size:1.15rem; letter-spacing:.5px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo .dot{
+    width:10px; height:10px; border-radius:50%;
+    background:var(--accent-grad); box-shadow:0 0 16px var(--accent);
+  }
+  nav ul{
+    display:flex; gap:34px; list-style:none; margin:0; padding:0;
+  }
+  nav a{
+    font-size:.88rem; font-weight:500; color:var(--muted);
+    position:relative; padding:4px 0; transition:color .25s;
+  }
+  nav a:hover{color:var(--text);}
+  nav a::after{
+    content:''; position:absolute; left:0; bottom:-2px; height:1px; width:0%;
+    background:var(--accent-grad); transition:width .3s ease;
+  }
+  nav a:hover::after{width:100%;}
+  .nav-cta{
+    padding:10px 20px; border-radius:30px; font-size:.82rem; font-weight:600;
+    background:var(--accent-grad); color:#05060a;
+    box-shadow:0 6px 22px rgba(124,92,255,0.35);
+  }
+  .burger{display:none; font-size:1.4rem; cursor:pointer; background:none; border:none; color:var(--text);}
+
+  section{position:relative; z-index:2; padding:140px 6vw 100px;}
+  .container{max-width:1240px; margin:0 auto;}
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:.72rem; font-weight:700; letter-spacing:2.5px; text-transform:uppercase;
+    color:var(--accent2); margin-bottom:18px;
+  }
+  .eyebrow::before{content:''; width:28px; height:1px; background:var(--accent2);}
+
+  /* HERO */
+  .hero{
+    min-height:100vh; display:flex; align-items:center;
+    padding-top:120px;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.15fr .85fr; gap:60px; align-items:center; width:100%;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 5.2vw, 4.6rem);
+    line-height:1.04; font-weight:800; letter-spacing:-1.5px; margin:0 0 22px;
+  }
+  .hero h1 .grad{
+    background:var(--accent-grad); -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p.lead{
+    font-size:1.12rem; color:var(--muted); max-width:560px; line-height:1.7; margin-bottom:34px;
+  }
+  .hero-cta{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:15px 28px; border-radius:40px; font-weight:600; font-size:.92rem;
+    cursor:pointer; border:1px solid transparent; transition:transform .25s, box-shadow .25s;
+  }
+  .btn-primary{
+    background:var(--accent-grad); color:#05060a;
+    box-shadow:0 10px 30px rgba(124,92,255,0.4);
+  }
+  .btn-primary:hover{transform:translateY(-3px); box-shadow:0 16px 40px rgba(124,92,255,0.55);}
+  .btn-ghost{
+    border:1px solid rgba(255,255,255,0.18); color:var(--text);
+  }
+  .btn-ghost:hover{background:rgba(255,255,255,0.06); transform:translateY(-3px);}
+
+  .stat-row{display:flex; gap:40px; margin-top:56px; flex-wrap:wrap;}
+  .stat b{display:block; font-size:2rem; font-weight:800;}
+  .stat span{color:var(--muted); font-size:.82rem;}
+
+  /* hero visual */
+  .hero-visual{position:relative; height:520px;}
+  .orb{
+    position:absolute; width:380px; height:380px; border-radius:50%;
+    background:var(--accent-grad); filter:blur(90px); opacity:.35;
+    top:40px; right:10px; animation:float 8s ease-in-out infinite;
+  }
+  @keyframes float{0%,100%{transform:translateY(0px) scale(1);} 50%{transform:translateY(-26px) scale(1.05);}}
+  .glass-card{
+    position:absolute; background:rgba(255,255,255,0.045);
+    border:1px solid var(--card-br); border-radius:20px; backdrop-filter:blur(18px);
+    padding:20px; box-shadow:0 30px 60px rgba(0,0,0,0.5);
+  }
+  .card-1{top:0; left:10%; width:260px; animation:drift1 7s ease-in-out infinite;}
+  .card-2{bottom:60px; left:0; width:230px; animation:drift2 9s ease-in-out infinite;}
+  .card-3{top:180px; right:0; width:210px; animation:drift1 6s ease-in-out infinite reverse;}
+  @keyframes drift1{0%,100%{transform:translateY(0);} 50%{transform:translateY(-18px);}}
+  @keyframes drift2{0%,100%{transform:translateY(0);} 50%{transform:translateY(16px);}}
+  .mini-label{font-size:.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:8px;}
+  .mini-bar{height:6px; border-radius:4px; background:rgba(255,255,255,0.08); overflow:hidden; margin-bottom:10px;}
+  .mini-bar i{display:block; height:100%; background:var(--accent-grad); border-radius:4px;}
+  .mini-row{display:flex; justify-content:space-between; font-size:.78rem; color:var(--muted); margin-bottom:6px;}
+  .pulse-dot{width:8px; height:8px; border-radius:50%; background:var(--accent2); display:inline-block; box-shadow:0 0 0 0 rgba(0,224,198,.7); animation:pulse 2s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,224,198,.6);}70%{box-shadow:0 0 0 10px rgba(0,224,198,0);}100%{box-shadow:0 0 0 0 rgba(0,224,198,0);}}
+
+  .marquee{
+    border-top:1px solid rgba(255,255,255,0.06); border-bottom:1px solid rgba(255,255,255,0.06);
+    padding:22px 0; overflow:hidden; white-space:nowrap; background:rgba(255,255,255,0.015);
+  }
+  .marquee-track{display:inline-block; animation:scroll 28s linear infinite;}
+  .marquee-track span{font-size:.95rem; font-weight:600; color:var(--muted); margin:0 36px; letter-spacing:1px;}
+  @keyframes scroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+  /* Section headers */
+  .sec-head{max-width:700px; margin-bottom:56px;}
+  .sec-head h2{font-size:clamp(1.9rem,3.4vw,2.7rem); font-weight:800; letter-spacing:-1px; margin:0 0 14px;}
+  .sec-head p{color:var(--muted); font-size:1.02rem; line-height:1.7;}
+
+  /* About */
+  .about-grid{display:grid; grid-template-columns:.9fr 1.1fr; gap:60px; align-items:start;}
+  .about-photo{
+    position:relative; border-radius:24px; aspect-ratio:4/5; overflow:hidden;
+    background:linear-gradient(160deg,#1b1e30,#0c0d16);
+    border:1px solid var(--card-br);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .about-photo .initials{
+    font-size:6rem; font-weight:800; background:var(--accent-grad);
+    -webkit-background-clip:text; background-clip:text; color:transparent; opacity:.9;
+  }
+  .about-photo .ring{
+    position:absolute; inset:16px; border:1px dashed rgba(255,255,255,0.15); border-radius:18px;
+  }
+  .about-badges{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;}
+  .badge{
+    font-size:.74rem; padding:7px 14px; border-radius:20px; border:1px solid var(--card-br);
+    color:var(--muted); background:rgba(255,255,255,0.03);
+  }
+  .about-text p{color:var(--muted); line-height:1.85; font-size:1.02rem; margin-bottom:18px;}
+  .timeline{margin-top:30px; border-left:1px solid rgba(255,255,255,0.1); padding-left:26px;}
+  .t-item{position:relative; margin-bottom:26px;}
+  .t-item::before{
+    content:''; position:absolute; left:-32px; top:4px; width:11px; height:11px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--accent2);
+  }
+  .t-item h4{margin:0 0 4px; font-size:1rem;}
+  .t-item span{color:var(--accent2); font-size:.78rem; font-weight:600;}
+  .t-item p{color:var(--muted); font-size:.9rem; margin:6px 0 0; line-height:1.6;}
+
+  /* Services */
+  .svc-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .svc-card{
+    background:var(--card); border:1px solid var(--card-br); border-radius:20px; padding:32px 28px;
+    transition:transform .3s, border-color .3s, background .3s; position:relative; overflow:hidden;
+  }
+  .svc-card::before{
+    content:''; position:absolute; inset:0; opacity:0; transition:opacity .3s;
+    background:radial-gradient(200px 200px at 20% 0%, rgba(124,92,255,0.18), transparent 70%);
+  }
+  .svc-card:hover{transform:translateY(-8px); border-color:rgba(124,92,255,0.4);}
+  .svc-card:hover::before{opacity:1;}
+  .svc-icon{
+    width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+    background:var(--accent-grad); font-size:1.4rem; margin-bottom:20px;
+  }
+  .svc-card h3{margin:0 0 10px; font-size:1.12rem;}
+  .svc-card p{color:var(--muted); font-size:.92rem; line-height:1.7; margin:0;}
+
+  /* Skills */
+  .skills-wrap{display:grid; grid-template-columns:1fr 1fr; gap:60px;}
+  .skill-row{margin-bottom:22px;}
+  .skill-row .sr-top{display:flex; justify-content:space-between; font-size:.88rem; margin-bottom:8px;}
+  .skill-row .sr-top b{font-weight:600;}
+  .skill-row .sr-top span{color:var(--accent2); font-weight:700;}
+  .bar-track{height:8px; border-radius:6px; background:rgba(255,255,255,0.06); overflow:hidden;}
+  .bar-fill{height:100%; border-radius:6px; background:var(--accent-grad); width:0; transition:width 1.4s cubic-bezier(.2,.8,.2,1);}
+  .tool-cloud{display:flex; flex-wrap:wrap; gap:12px;}
+  .tool-chip{
+    padding:12px 18px; border-radius:14px; background:var(--card); border:1px solid var(--card-br);
+    font-size:.86rem; font-weight:600; display:flex; align-items:center; gap:10px;
+    transition:transform .25s, border-color .25s;
+  }
+  .tool-chip:hover{transform:translateY(-4px); border-color:var(--accent2);}
+  .tool-chip i{width:8px; height:8px; border-radius:50%; background:var(--accent-grad); display:inline-block;}
+
+  /* Portfolio */
+  .tabs{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:40px;}
+  .tab-btn{
+    padding:10px 20px; border-radius:30px; font-size:.84rem; font-weight:600;
+    border:1px solid var(--card-br); background:transparent; color:var(--muted); cursor:pointer;
+    transition:all .25s;
+  }
+  .tab-btn.active, .tab-btn:hover{background:var(--accent-grad); color:#05060a; border-color:transparent;}
+  .proj-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+  .proj-card{
+    background:var(--card); border:1px solid var(--card-br); border-radius:22px; overflow:hidden;
+    transition:transform .35s ease, box-shadow .35s ease; display:flex; flex-direction:column;
+  }
+  .proj-card:hover{transform:translateY(-10px); box-shadow:0 30px 60px rgba(0,0,0,0.5);}
+  .proj-thumb{
+    height:160px; position:relative; display:flex; align-items:center; justify-content:center;
+    font-size:2.4rem; overflow:hidden;
+  }
+  .proj-thumb::after{content:''; position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, rgba(0,0,0,.4));}
+  .proj-body{padding:22px 24px 26px; flex:1; display:flex; flex-direction:column;}
+  .proj-tag{font-size:.68rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--accent2); font-weight:700; margin-bottom:10px;}
+  .proj-body h3{margin:0 0 10px; font-size:1.08rem;}
+  .proj-body p{color:var(--muted); font-size:.88rem; line-height:1.65; margin:0 0 18px; flex:1;}
+  .proj-link{font-size:.84rem; font-weight:700; color:var(--text); display:inline-flex; align-items:center; gap:6px;}
+  .proj-link:hover{color:var(--accent2);}
+
+  /* Process */
+  .process-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative;}
+  .process-grid::before{
+    content:''; position:absolute; top:28px; left:0; right:0; height:1px;
+    background:repeating-linear-gradient(90deg, rgba(255,255,255,0.15) 0 10px, transparent 10px 20px);
+    z-index:0;
+  }
+  .proc-step{position:relative; z-index:1; padding:0 18px; text-align:left;}
+  .proc-num{
+    width:56px; height:56px; border-radius:50%; background:var(--bg-soft); border:1px solid var(--card-br);
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.1rem; margin-bottom:22px;
+    color:var(--accent2);
+  }
+  .proc-step h4{margin:0 0 10px; font-size:1rem;}
+  .proc-step p{color:var(--muted); font-size:.86rem; line-height:1.6;}
+
+  /* Testimonials */
+  .tmn-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .tmn-card{background:var(--card); border:1px solid var(--card-br); border-radius:20px; padding:28px;}
+  .tmn-stars{color:var(--gold); font-size:.9rem; margin-bottom:14px; letter-spacing:2px;}
+  .tmn-card p{color:var(--muted); font-size:.92rem; line-height:1.75; margin:0 0 20px;}
+  .tmn-person{display:flex; align-items:center; gap:12px;}
+  .tmn-avatar{
+    width:42px; height:42px; border-radius:50%; background:var(--accent-grad);
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.85rem; color:#05060a;
+  }
+  .tmn-person b{display:block; font-size:.88rem;}
+  .tmn-person span{font-size:.76rem; color:var(--muted);}
+
+  /* CTA */
+  .cta-wrap{
+    background:var(--card); border:1px solid var(--card-br); border-radius:28px;
+    padding:70px 6vw; text-align:center; position:relative; overflow:hidden;
+  }
+  .cta-wrap::before{
+    content:''; position:absolute; width:600px; height:600px; border-radius:50%;
+    background:var(--accent-grad); filter:blur(140px); opacity:.25; top:-300px; left:50%; transform:translateX(-50%);
+  }
+  .cta-wrap h2{font-size:clamp(1.8rem,3.6vw,2.8rem); margin:0 0 18px; font-weight:800; position:relative;}
+  .cta-wrap p{color:var(--muted); max-width:560px; margin:0 auto 36px; position:relative;}
+  .cta-wrap .hero-cta{justify-content:center; position:relative;}
+
+  footer{
+    border-top:1px solid rgba(255,255,255,0.06); padding:50px 6vw 30px; position:relative; z-index:2;
+  }
+  .foot-grid{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:30px; margin-bottom:40px;}
+  .foot-brand p{color:var(--muted); max-width:320px; font-size:.88rem; line-height:1.7; margin-top:14px;}
+  .foot-cols{display:flex; gap:70px; flex-wrap:wrap;}
+  .foot-col h5{font-size:.78rem; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); margin:0 0 16px;}
+  .foot-col a{display:block; font-size:.9rem; color:var(--text); margin-bottom:12px; opacity:.8;}
+  .foot-col a:hover{opacity:1; color:var(--accent2);}
+  .foot-bottom{display:flex; justify-content:space-between; font-size:.78rem; color:var(--muted); flex-wrap:wrap; gap:10px;}
+  .socials{display:flex; gap:14px;}
+  .socials a{width:36px; height:36px; border-radius:50%; border:1px solid var(--card-br); display:flex; align-items:center; justify-content:center;}
+  .socials a:hover{background:var(--accent-grad); color:#05060a;}
+
+  .reveal{opacity:0; transform:translateY(30px); transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media(max-width:980px){
+    .hero-grid, .about-grid, .skills-wrap{grid-template-columns:1fr;}
+    .hero-visual{height:380px; margin-top:20px;}
+    .svc-grid, .proj-grid, .tmn-grid{grid-template-columns:repeat(2,1fr);}
+    .process-grid{grid-template-columns:repeat(2,1fr); row-gap:40px;}
+    .process-grid::before{display:none;}
+    nav{display:none;}
+    .burger{display:block;}
+  }
+  @media(max-width:620px){
+    .svc-grid, .proj-grid, .tmn-grid, .process-grid{grid-template-columns:1fr;}
+    section{padding:110px 5vw 70px;}
+    .stat-row{gap:26px;}
+  }
+
+  #mnav{
+    position:fixed; inset:0; background:rgba(5,6,10,0.97); z-index:100; display:none;
+    flex-direction:column; align-items:center; justify-content:center; gap:30px;
+  }
+  #mnav.open{display:flex;}
+  #mnav a{font-size:1.4rem; font-weight:700;}
+  #mnav .close{position:absolute; top:26px; right:28px; font-size:1.8rem; cursor:pointer;}
+</style>
+</head>
+<body>
+<div class="bg-fx"></div>
+<div class="grain"></div>
+
+<header>
+  <div class="logo"><span class="dot"></span>Fayyaz<span style="color:var(--muted); font-weight:500;">.abbas</span></div>
+  <nav>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a href="#contact" class="nav-cta">Let's Talk</a>
+  <button class="burger" onclick="document.getElementById('mnav').classList.add('open')">☰</button>
+</header>
+
+<div id="mnav">
+  <span class="close" onclick="document.getElementById('mnav').classList.remove('open')">✕</span>
+  <a href="#about" onclick="document.getElementById('mnav').classList.remove('open')">About</a>
+  <a href="#services" onclick="document.getElementById('mnav').classList.remove('open')">Services</a>
+  <a href="#skills" onclick="document.getElementById('mnav').classList.remove('open')">Skills</a>
+  <a href="#work" onclick="document.getElementById('mnav').classList.remove('open')">Work</a>
+  <a href="#process" onclick="document.getElementById('mnav').classList.remove('open')">Process</a>
+  <a href="#contact" onclick="document.getElementById('mnav').classList.remove('open')">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">GoHighLevel · Automation · CRM</div>
+      <h1>Building <span class="grad">revenue‑ready</span><br> automation systems for<br> modern agencies.</h1>
+      <p class="lead">I'm Fayyaz Abbas — a GoHighLevel expert and CRM architect helping agencies and businesses design funnels, automate workflows, and launch AI‑powered chat &amp; voice agents that convert leads into customers while they sleep.</p>
+      <div class="hero-cta">
+        <a href="#work" class="btn btn-primary">View My Work →</a>
+        <a href="#contact" class="btn btn-ghost">Book a Call</a>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><b>50+</b><span>Funnels &amp; Sites Shipped</span></div>
+        <div class="stat"><b>30+</b><span>Automations Deployed</span></div>
+        <div class="stat"><b>6+</b><span>Years in CRM &amp; Dev</span></div>
+        <div class="stat"><b>99%</b><span>Client Satisfaction</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="orb"></div>
+      <div class="glass-card card-1">
+        <div class="mini-label">Workflow Automation</div>
+        <div class="mini-row"><span>Lead Reactivation</span><span>94%</span></div>
+        <div class="mini-bar"><i style="width:94%"></i></div>
+        <div class="mini-row"><span>Appointment Booked</span><span>87%</span></div>
+        <div class="mini-bar"><i style="width:87%"></i></div>
+      </div>
+      <div class="glass-card card-2">
+        <div class="mini-label"><span class="pulse-dot"></span>&nbsp;Live Pipeline</div>
+        <div style="font-size:1.6rem; font-weight:800; margin:6px 0;">+248 Leads</div>
+        <div style="color:var(--accent2); font-size:.8rem; font-weight:700;">▲ 32% this month</div>
+      </div>
+      <div class="glass-card card-3">
+        <div class="mini-label">AI Voice Agent</div>
+        <div style="font-size:.85rem; color:var(--muted); line-height:1.6;">"Hey, this is Ava from Rozi Academy — I noticed you were checking out our course..."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>GOHIGHLEVEL</span><span>FUNNEL BUILDING</span><span>WORKFLOW AUTOMATION</span><span>CHATBOTS</span><span>VOICE AI AGENTS</span><span>A2P / 10DLC COMPLIANCE</span><span>EMAIL MARKETING</span><span>SHOPIFY</span><span>WORDPRESS</span>
+    <span>GOHIGHLEVEL</span><span>FUNNEL BUILDING</span><span>WORKFLOW AUTOMATION</span><span>CHATBOTS</span><span>VOICE AI AGENTS</span><span>A2P / 10DLC COMPLIANCE</span><span>EMAIL MARKETING</span><span>SHOPIFY</span><span>WORDPRESS</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="reveal">
+      <div class="about-photo">
+        <div class="ring"></div>
+        <div class="initials">FA</div>
+      </div>
+      <div class="about-badges">
+        <span class="badge">🎓 BS Computer Engineering</span>
+        <span class="badge">🛠 DAE Mechanical</span>
+        <span class="badge">📍 Multan, Pakistan</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">About Me</div>
+      <h2 class="sec-head-title" style="font-size:clamp(1.9rem,3vw,2.6rem); font-weight:800; margin:0 0 20px; letter-spacing:-1px;">A CRM specialist who treats automation like craft.</h2>
+      <div class="about-text">
+        <p>I specialize in GoHighLevel, automation systems, funnel building, and advanced CRM management. With a background spanning Mechanical Engineering and Computer Engineering, I bring both systems‑thinking and hands‑on technical execution to every build.</p>
+        <p>I've worked across multiple CRMs and integrations, helping businesses streamline operations, reactivate dormant databases, and scale predictably — from snapshot creation and campaign automation to full funnel migrations and custom website builds.</p>
+      </div>
+      <div class="timeline">
+        <div class="t-item">
+          <span>2022 — Present</span>
+          <h4>CRM Expert &amp; Automation Specialist — AutomationHub / GHL Labs</h4>
+          <p>Partnering on agency‑grade GoHighLevel builds: workflows, AI chat/voice agents, A2P compliance, and client funnel systems.</p>
+        </div>
+        <div class="t-item">
+          <span>Agency Work</span>
+          <h4>CRM Expert — Rozi Academy &amp; Accurate Digital Solutions</h4>
+          <p>Built advanced Google My Business + AI bot workflows, managed CRM systems, data analysis, and responsive websites with HTML, CSS, JS &amp; WordPress.</p>
+        </div>
+        <div class="t-item">
+          <span>Early Career</span>
+          <h4>Web Developer &amp; CRM Expert — BFG ITECH / Fussion</h4>
+          <p>Funnel and website creation, missed‑call automations, text reminders, appointment management, and database reactivation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="eyebrow">What I Do</div>
+      <h2>End‑to‑end systems that turn clicks into clients.</h2>
+      <p>From the first funnel visit to the closed deal, every piece is connected, automated, and built to scale.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card reveal">
+        <div class="svc-icon">⚙️</div>
+        <h3>GoHighLevel Automation</h3>
+        <p>Snapshots, campaigns, triggers and multi‑step workflows — built to nurture, reactivate, and convert leads automatically.</p>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon">🌐</div>
+        <h3>Funnels &amp; Website Design</h3>
+        <p>High‑converting landing pages, webinar funnels, and full websites — static or dynamic, built, redesigned, or migrated.</p>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon">🤖</div>
+        <h3>Chatbots &amp; AI Voice Agents</h3>
+        <p>Conversational AI that qualifies leads, books appointments, and handles follow‑up — in chat and over the phone.</p>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon">📲</div>
+        <h3>A2P / 10DLC Compliance</h3>
+        <p>Brand registration, campaign setup, and carrier compliance done right — so your SMS automations actually deliver.</p>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon">✉️</div>
+        <h3>Email Marketing Systems</h3>
+        <p>Nurture sequences and lifecycle email templates designed to build trust and drive repeat revenue.</p>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon">🔗</div>
+        <h3>CRM &amp; Integration Strategy</h3>
+        <p>Multi‑CRM integrations, data analysis, and training — so your team actually uses the system you paid for.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Capabilities</div>
+      <h2>Tools and skills I bring to every build.</h2>
+    </div>
+    <div class="skills-wrap">
+      <div class="reveal">
+        <div class="skill-row">
+          <div class="sr-top"><b>GoHighLevel (CRM / Funnels / Workflows)</b><span>97%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="97"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="sr-top"><b>Automation &amp; Workflow Design</b><span>93%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="93"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="sr-top"><b>Funnel &amp; Website Building</b><span>95%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="95"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="sr-top"><b>Digital Marketing &amp; Campaigns</b><span>88%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="88"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="sr-top"><b>Project &amp; Client Management</b><span>90%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="90"></div></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="tool-cloud">
+          <span class="tool-chip"><i></i>GoHighLevel</span>
+          <span class="tool-chip"><i></i>HTML / CSS / JS</span>
+          <span class="tool-chip"><i></i>WordPress</span>
+          <span class="tool-chip"><i></i>Shopify</span>
+          <span class="tool-chip"><i></i>A2P / 10DLC</span>
+          <span class="tool-chip"><i></i>AI Chatbots</span>
+          <span class="tool-chip"><i></i>Voice AI Agents</span>
+          <span class="tool-chip"><i></i>Canva</span>
+          <span class="tool-chip"><i></i>Email Automation</span>
+          <span class="tool-chip"><i></i>Google My Business</span>
+          <span class="tool-chip"><i></i>CRM Migration</span>
+          <span class="tool-chip"><i></i>Zapier / Make</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK / PORTFOLIO -->
+<section id="work">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Selected Work</div>
+      <h2>Funnels, sites &amp; automations I've built.</h2>
+      <p>A sample of live funnels, websites, and GoHighLevel systems across industries — real builds for real clients.</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-filter="all">All</button>
+      <button class="tab-btn" data-filter="web">Websites &amp; Funnels</button>
+      <button class="tab-btn" data-filter="auto">CRM &amp; Automation</button>
+      <button class="tab-btn" data-filter="ai">Chat &amp; Voice AI</button>
+      <button class="tab-btn" data-filter="comp">A2P &amp; Email</button>
+    </div>
+
+    <div class="proj-grid" id="projGrid">
+
+      <div class="proj-card" data-cat="web">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#2b1055,#00e0c6);">🧩</div>
+        <div class="proj-body">
+          <div class="proj-tag">Funnel</div>
+          <h3>Solar Funnel &amp; Webinar System</h3>
+          <p>Full webinar funnel: landing page, opt‑in, registration, replay, and checkout — built for a solar lead‑gen offer.</p>
+          <a class="proj-link" href="https://ambitionlegacy.com/sales-page" target="_blank" rel="noopener">View Live Page →</a>
+        </div>
+      </div>
+
+      <div class="proj-card" data-cat="web">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#7c5cff,#2b1055);">🌲</div>
+        <div class="proj-body">
+          <div class="proj-tag">Website</div>
+          <h3>Tree Care &amp; Arbor Services Site</h3>
+          <p>Local‑service websites built for conversion — clear offers, trust signals, and booking flows for tree care businesses.</p>
+          <a class="proj-link" href="https://treecareai.com/" target="_blank" rel="noopener">View Live Site →</a>
+        </div>
+      </div>
+
+      <div class="proj-card" data-cat="web">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#00e0c6,#1b1e30);">🛒</div>
+        <div class="proj-body">
+          <div class="proj-tag">Ecommerce Funnel</div>
+          <h3>One‑Page Ecommerce Checkout</h3>
+          <p>High‑converting single‑page product funnel with upsell flow, built on GHL for direct‑response ecommerce.</p>
+          <a class="proj-link" href="https://ecommerce.intlakaa.com/1-page-6586-9310-9462" target="_blank" rel="noopener">View Live Page →</a>
+        </div>
+      </div>
+
+      <div class="proj-card" data-cat="auto">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#ffb454,#2b1055);">🏘️</div>
+        <div class="proj-body">
+          <div class="proj-tag">GHL Snapshot</div>
+          <h3>Real Estate CRM Template</h3>
+          <p>Ready‑to‑launch GoHighLevel snapshot for real estate agents — pipelines, forms, and nurture workflows pre‑built.</p>
+          <a class="proj-link" href="https://app.gohighlevel.com/v2/preview/BQ6bntn1FEyIJt2h6t6q" target="_blank" rel="noopener">Preview Template →</a>
+        </div>
+      </div>
+
+      <div class="proj-card" data-cat="auto">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#00e0c6,#7c5cff);">🧮</div>
+        <div class="proj-body">
+          <div class="proj-tag">GHL Snapshot</div>
+          <h3>Accountant Services CRM</h3>
+          <p>Custom GoHighLevel funnel and CRM build for accounting firms — intake forms, booking, and client workflows.</p>
+          <a class="proj-link" href="https://app.gohighlevel.com/v2/preview/Chn97hGwRgTeJM7lJqII" target="_blank" rel="noopener">Preview Template →</a>
+        </div>
+      </div>
+
+      <div class="proj-card" data-cat="auto">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#2b1055,#ffb454);">🧼</div>
+        <div class="proj-body">
+          <div class="proj-tag">GHL Snapshot</div>
+          <h3>Washing &amp; Cleaning CRM</h3>
+          <p>Service‑business CRM template with booking funnel, automated reminders, and review‑request workflows.</p>
+          <a class="proj-link" href="https://app.gohighlevel.com/v2/preview/yyvJEDRSyodAzLxSNlPe?notrack=true" target="_blank" rel="noopener">Preview Template →</a>
+        </div>
+      </div>
+
+      <div class="proj-card" data-cat="ai">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#7c5cff,#00e0c6);">💬</div>
+        <div class="proj-body">
+          <div class="proj-tag">AI Chatbot</div>
+          <h3>Lead‑Qualifying Chat Agents</h3>
+          <p>Custom GHL/CloseBot chat agents that greet, qualify, and book leads directly into the calendar — 24/7.</p>
+          <span class="proj-link" style="opacity:.6; cursor:default;">Case Study on Request</span>
+        </div>
+      </div>
+
+      <div class="proj-card" data-cat="ai">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#ffb454,#00e0c6);">☎️</div>
+        <div class="proj-body">
+          <div class="proj-tag">Voice AI Agent</div>
+          <h3>Inbound/Outbound Voice Agents</h3>
+          <p>Natural‑sounding AI voice agents for missed‑call text‑back, appointment confirmations, and database reactivation calls.</p>
+          <span class="proj-link" style="opacity:.6; cursor:default;">Demo on Request</span>
+        </div>
+      </div>
+
+      <div class="proj-card" data-cat="comp">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#1b1e30,#7c5cff);">📑</div>
+        <div class="proj-body">
+          <div class="proj-tag">Compliance</div>
+          <h3>A2P / 10DLC Brand &amp; Campaign Setup</h3>
+          <p>End‑to‑end carrier compliance — brand registration, campaign vetting, and throughput approval for SMS automations.</p>
+          <span class="proj-link" style="opacity:.6; cursor:default;">Documentation on Request</span>
+        </div>
+      </div>
+
+      <div class="proj-card" data-cat="comp">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#00e0c6,#ffb454);">✉️</div>
+        <div class="proj-body">
+          <div class="proj-tag">Email System</div>
+          <h3>Lifecycle Email Template Library</h3>
+          <p>Branded, responsive nurture and promotional email templates built for GoHighLevel and ecommerce campaigns.</p>
+          <span class="proj-link" style="opacity:.6; cursor:default;">Library on Request</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="eyebrow">How I Work</div>
+      <h2>A simple process, built for speed and clarity.</h2>
+    </div>
+    <div class="process-grid">
+      <div class="proc-step reveal">
+        <div class="proc-num">01</div>
+        <h4>Discover</h4>
+        <p>Understand your offer, audience, and current systems — what's working, what's leaking leads.</p>
+      </div>
+      <div class="proc-step reveal">
+        <div class="proc-num">02</div>
+        <h4>Design</h4>
+        <p>Map funnels, workflows, and CRM structure before a single page is built — strategy first.</p>
+      </div>
+      <div class="proc-step reveal">
+        <div class="proc-num">03</div>
+        <h4>Build</h4>
+        <p>Develop the funnel, automations, and AI agents inside GoHighLevel — tested end to end.</p>
+      </div>
+      <div class="proc-step reveal">
+        <div class="proc-num">04</div>
+        <h4>Launch &amp; Optimize</h4>
+        <p>Go live, track performance, and refine based on real data — automation that keeps improving.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Client Feedback</div>
+      <h2>Trusted by agencies and business owners.</h2>
+    </div>
+    <div class="tmn-grid">
+      <div class="tmn-card reveal">
+        <div class="tmn-stars">★★★★★</div>
+        <p>"Fayyaz rebuilt our entire GHL workflow system — missed calls now get an instant automated follow‑up and our show‑up rate jumped noticeably."</p>
+        <div class="tmn-person">
+          <div class="tmn-avatar">RA</div>
+          <div><b>Rozi Academy</b><span>Education / Training</span></div>
+        </div>
+      </div>
+      <div class="tmn-card reveal">
+        <div class="tmn-stars">★★★★★</div>
+        <p>"Our new funnel converted better in the first week than our old site did in a month. Clean build, fast turnaround."</p>
+        <div class="tmn-person">
+          <div class="tmn-avatar">AD</div>
+          <div><b>Accurate Digital Solutions</b><span>CRM &amp; Web</span></div>
+        </div>
+      </div>
+      <div class="tmn-card reveal">
+        <div class="tmn-stars">★★★★★</div>
+        <p>"The A2P setup finally got our SMS campaigns delivering reliably. Professional, responsive, and genuinely knows GoHighLevel inside out."</p>
+        <div class="tmn-person">
+          <div class="tmn-avatar">BF</div>
+          <div><b>BFG ITECH</b><span>Agency Partner</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact">
+  <div class="container">
+    <div class="cta-wrap reveal">
+      <div class="eyebrow" style="justify-content:center;">Let's Build Something</div>
+      <h2>Ready to automate your next launch?</h2>
+      <p>Tell me about your funnel, CRM, or automation needs — I'll get back to you within 24 hours with next steps.</p>
+      <div class="hero-cta">
+        <a href="mailto:Fayyazbalouch3009@gmail.com" class="btn btn-primary">✉️ Fayyazbalouch3009@gmail.com</a>
+        <a href="#" class="btn btn-ghost">View Upwork Profile</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo"><span class="dot"></span>Fayyaz<span style="color:var(--muted); font-weight:500;">.abbas</span></div>
+        <p>GoHighLevel expert &amp; automation specialist helping agencies and businesses build funnels, CRMs, and AI‑powered systems that scale.</p>
+        <div class="socials" style="margin-top:20px;">
+          <a href="#" aria-label="Upwork">U</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h5>Navigate</h5>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#work">Work</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="foot-col">
+          <h5>Services</h5>
+          <a href="#services">GHL Automation</a>
+          <a href="#services">Funnels &amp; Sites</a>
+          <a href="#services">AI Chat / Voice</a>
+          <a href="#services">A2P Compliance</a>
+        </div>
+        <div class="foot-col">
+          <h5>Contact</h5>
+          <a href="mailto:Fayyazbalouch3009@gmail.com">Fayyazbalouch3009@gmail.com</a>
+          <a href="#">Multan, Pakistan</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Fayyaz Abbas. All rights reserved.</span>
+      <span>Built with GoHighLevel‑grade precision.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // mobile nav handled via onclick above
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:.15});
+  revealEls.forEach(el=>io.observe(el));
+
+  // Skill bars animate on view
+  const bars = document.querySelectorAll('.bar-fill');
+  const barIO = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const w = e.target.getAttribute('data-width');
+        e.target.style.width = w + '%';
+        barIO.unobserve(e.target);
+      }
+    });
+  },{threshold:.4});
+  bars.forEach(b=>barIO.observe(b));
+
+  // Portfolio filter
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const cards = document.querySelectorAll('.proj-card');
+  tabBtns.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      tabBtns.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.getAttribute('data-filter');
+      cards.forEach(c=>{
+        if(f==='all' || c.getAttribute('data-cat')===f){
+          c.style.display='flex';
+        } else {
+          c.style.display='none';
+        }
+      });
+    });
+  });
+
+  // Header shrink on scroll
+  const header = document.querySelector('header');
+  window.addEventListener('scroll', ()=>{
+    if(window.scrollY > 40){ header.style.padding = '12px 6vw'; }
+    else { header.style.padding = '20px 6vw'; }
+  });
+</script>
+</body>
+</html>
